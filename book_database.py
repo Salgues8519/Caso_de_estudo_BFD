@@ -1,4 +1,4 @@
-books_db = [
+'''books_db = [
     {
         "idBook": 1,
         "title": "O Guia do Mochileiro das Galáxias",
@@ -41,4 +41,4 @@ books_db = [
         "genre": "Psicologia",
         "publish_date": "2012-02-28"
     }
-]
+]'''

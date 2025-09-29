@@ -1,4 +1,4 @@
-members_db = [
+'''members_db = [
     {
         "idMember": 101,
         "Name": "Ana Silva",
@@ -27,4 +27,31 @@ members_db = [
         "CPF/Login": 44556677880,
         "password": "danielfacil"
     }
-]
+]'''
+
+        
+'''ini_id = 0
+        for item in member_:
+            currentId = item["idMember"]
+            if currentId > ini_id:
+                ini_id = currentId
+        
+        new_id = ini_id + 1
+        new_name = input("insert name: ")
+        new_email = input("Insert email: ")
+        new_cpf = int(input("Insert CPF: "))
+        new_password = input("Insert password: ")
+            new_member = cls(
+            idMember = new_id,
+            name = new_name,
+            email = new_email,
+            CPF = new_cpf,
+            password = new_password
+            )
+        
+
+
+
+        print(f"Member: '{new_name}'(ID: {new_id}) registered.")
+
+'''
