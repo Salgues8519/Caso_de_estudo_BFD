@@ -146,7 +146,7 @@ class Member:
             print(f'Member ID: {search_member_id} not found')
 
 
-class Loam:
+class Loan:
     def __init__(self,idLoam, idBook, idMember, request_data, return_data):
         self.idLoam = idLoam
         self.idBook = idBook
@@ -155,7 +155,7 @@ class Loam:
         self.return_data = return_data
 
     def to_dict(self):
-        return{
+        return {
             "idLoam": self.idLoam,
             "idBook": self.idBook,
             "idMember": self.idMember,
@@ -164,47 +164,62 @@ class Loam:
         }
 
     @classmethod
-    def createLoam(cls):
-        userId = input('Insert member ID: ')
-        bookId = input('insert book ID: ')
+    def createLoan(cls):
         ini_id = 0
-        for item in book_:
+        for item in loan_:
             current_id = item["idLoam"]
             if current_id > ini_id:
                 ini_id = current_id
         new_id = ini_id + 1
-        if userId == Member.searchMember():
-            print('Member Found, status OK')
-        else:
-            print('Member not found')
+        try:        
+            userId = int(input('Insert member ID: '))
+            bookId = int(input('insert book ID: '))
+
+            request_date = datetime.now().strftime("%Y-%m-%d")
+            return_date = input('Enter return date: ')
+        except:
+            print("Erro")
+            return
         
-        if bookId == Book.searchBook() and Book.self.available == True:
-            Book.disableBook()
-            print('Book found and Available')
-        else:
-            print('Book not found')
+        member_result = Member.searchMember(userId)
+        book_result = Book.searchBook(bookId)
+        if member_result == 'Member not found' or member_result is None:
+            print("ERRO: Membro não encontrado.")
+            return
+        if book_result == 'Book not found' or book_result is None:
+            print("ERRO: Livro não encontrado.")
+            return
+        if book_result['available'] is not True:
+            print(f"ERRO: Livro '{book_result['title']}' já está emprestado ou indisponível.")
+            return
         
-        new_loam = cls(
-            idloam = new_id,
-            idBook = idBook,
-            idMember = idMember,
-            request_data = request_data, 
-            return_data = return_data
+        Book.disableBook(bookId)
+        
+        new_loan = cls(
+            idLoam=new_id,
+            idBook=bookId,
+            idMember=userId,
+            dataPedido=request_date,
+            data_para_devolucao=return_date
         )
         
-        save_loan_(new_loam.to_dict())
+        save_loan_(new_loan.to_dict())
 
-'''        new_book = cls(
-            idBook=new_id, 
-            title=title, 
-            author=author, 
-            genre=genre, 
-            publish_date=publish_date,
-            available = True
-            )'''
+    @classmethod
+    def getDetails(cls):
+        for loan_data in loan_:
+            print(loan_data)
 
-'''save_book_(new_book.to_dict())'''
-#Chamando as funções
+    @classmethod
+    def cancel_loan(cls, idLoam):
+        try:
+            del loan_[idLoam]
+            print(f'Loan: {idLoam} deleted sucessfully')
+        except:
+            print(f"Loan {idLoam} not found")
+
+
+
 Member.registerMember()
 Member.list_members()
 Book.registerBook()
@@ -215,4 +230,7 @@ print(Book.disableBook(research_id_book=2))
 print(Book.disableBook(research_id_book= 4))
 print(Member.searchMember(search_member_id= 2))
 print(Member.delete_member(search_member_id=2))
-
+Loan.createLoan()
+Loan.createLoan()
+Loan.getDetails()
+Loan.cancel_loan(idLoam= 2)
